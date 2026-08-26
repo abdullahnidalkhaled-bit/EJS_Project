@@ -1,0 +1,347 @@
+/* =========================================================================
+   DAILY JOURNAL — Design System
+   Concept: a real paper notebook. Deep fountain-pen ink, aged paper,
+   a red margin rule down every entry (like a school exercise book),
+   and faint ruled lines standing in for handwriting guides.
+   ========================================================================= */
+
+   @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+   :root {
+       /* --- Color tokens --- */
+       --paper: #f3eee1;
+       --paper-deep: #e9e1cb;
+       --ink: #232a3b;
+       --ink-soft: #545c72;
+       --accent-red: #8c2f2f;
+       --accent-red-soft: #b5615f;
+       --accent-gold: #a8823c;
+       --sage: #5f7a5b;
+       --rule-line: rgba(35, 42, 59, 0.09);
+   
+       /* --- Type tokens --- */
+       --font-display: 'Fraunces', Georgia, serif;
+       --font-body: 'Source Serif 4', Georgia, serif;
+       --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+   
+       /* --- Layout tokens --- */
+       --page-max: 760px;
+       --margin-rule: 3px;
+       --radius: 2px;
+   }
+   
+   /* =========================================================================
+      Reset & base
+      ========================================================================= */
+   
+   * { box-sizing: border-box; }
+   
+   html { scroll-behavior: smooth; }
+   
+   body {
+       margin: 0;
+       background: var(--paper);
+       color: var(--ink);
+       font-family: var(--font-body);
+       font-size: 18px;
+       line-height: 1.7;
+       -webkit-font-smoothing: antialiased;
+   }
+   
+   /* Bootstrap ships a .container — narrow it and give it the page a paper feel */
+   body > .container {
+       max-width: var(--page-max);
+       padding: 0 24px 80px;
+   }
+   
+   a {
+       color: var(--accent-red);
+       text-decoration: none;
+       border-bottom: 1px solid rgba(140, 47, 47, 0.35);
+       transition: border-color 0.2s ease, color 0.2s ease;
+   }
+   a:hover,
+   a:focus-visible {
+       color: var(--accent-red-soft);
+       border-bottom-color: currentColor;
+   }
+   
+   ::selection {
+       background: var(--accent-gold);
+       color: var(--paper);
+   }
+   
+   /* =========================================================================
+      Masthead / nav — reads like a newspaper banner, not a bootstrap navbar
+      ========================================================================= */
+   
+   .navbar.navbar-default {
+       background: var(--paper);
+       border: none;
+       border-bottom: var(--margin-rule) solid var(--ink);
+       border-radius: 0;
+       margin-bottom: 56px;
+       box-shadow: none;
+   }
+   
+   .navbar-default .container {
+       max-width: var(--page-max);
+       padding: 22px 24px 18px;
+       display: flex;
+       align-items: baseline;
+       justify-content: space-between;
+       flex-wrap: wrap;
+   }
+   
+   .navbar-default .navbar-header {
+       float: none;
+   }
+   
+   .navbar-default .navbar-brand {
+       float: none;
+       height: auto;
+       padding: 0;
+       margin: 0;
+       font-family: var(--font-display);
+       font-style: italic;
+       font-weight: 600;
+       font-size: 30px;
+       letter-spacing: 0.01em;
+       color: var(--ink);
+   }
+   
+   .navbar-default .navbar-brand::after {
+       content: "";
+       display: block;
+       width: 42px;
+       height: 2px;
+       margin-top: 8px;
+       background: var(--accent-red);
+   }
+   
+   .navbar-default .nav.navbar-nav.navbar-right {
+       float: none;
+       margin: 6px 0 0;
+       display: flex;
+       gap: 22px;
+   }
+   
+   .navbar-default .nav > li {
+       float: none;
+   }
+   
+   .navbar-default .nav > li > a {
+       padding: 0;
+       background: none !important;
+       font-family: var(--font-mono);
+       font-size: 12px;
+       font-weight: 500;
+       letter-spacing: 0.12em;
+       color: var(--ink-soft);
+       border-bottom: 1px solid transparent;
+   }
+   
+   .navbar-default .nav > li > a:hover,
+   .navbar-default .nav > li > a:focus {
+       color: var(--accent-red);
+       border-bottom-color: var(--accent-red);
+   }
+   
+   .navbar-default .nav > li.active > a,
+   .navbar-default .nav > li#home > a[href="/"] {
+       color: var(--ink);
+   }
+   
+   @media (max-width: 600px) {
+       .navbar-default .container {
+           flex-direction: column;
+           align-items: flex-start;
+       }
+       .navbar-default .nav.navbar-nav.navbar-right {
+           margin-top: 16px;
+       }
+   }
+   
+   /* =========================================================================
+      Page headings
+      ========================================================================= */
+   
+   h1 {
+       font-family: var(--font-mono);
+       font-size: 13px;
+       font-weight: 600;
+       letter-spacing: 0.22em;
+       text-transform: uppercase;
+       color: var(--accent-red);
+       margin: 0 0 6px;
+   }
+   
+   body > .container > p {
+       font-family: var(--font-display);
+       font-size: 26px;
+       font-style: italic;
+       font-weight: 400;
+       color: var(--ink-soft);
+       max-width: 56ch;
+       margin: 0 0 48px;
+   }
+   
+   /* =========================================================================
+      Journal entries — the signature element
+      Each entry reads like a page torn from a ruled notebook: a red margin
+      rule on the left, faint horizontal guide-lines, and a mono "tab" label
+      for whichever key EJS is looping over (title, date, etc).
+      ========================================================================= */
+   
+   .posts {
+       display: flex;
+       flex-direction: column;
+       gap: 28px;
+   }
+   
+   .items {
+       position: relative;
+       background:
+           repeating-linear-gradient(
+               var(--paper) 0,
+               var(--paper) 31px,
+               var(--rule-line) 32px
+           );
+       background-color: var(--paper);
+       border: 1px solid var(--paper-deep);
+       border-left: var(--margin-rule) solid var(--accent-red);
+       border-radius: var(--radius);
+       padding: 20px 26px 22px 30px;
+       box-shadow: 0 1px 0 var(--paper-deep), 0 8px 20px -16px rgba(35, 42, 59, 0.4);
+   }
+   
+   .items h5 {
+       display: inline-block;
+       margin: 0 0 8px;
+       font-family: var(--font-mono);
+       font-size: 11px;
+       font-weight: 600;
+       letter-spacing: 0.14em;
+       text-transform: uppercase;
+       color: var(--sage);
+   }
+   
+   .items p {
+       margin: 0;
+       font-family: var(--font-body);
+       font-size: 18px;
+       line-height: 32px; /* lines up with the 32px ruled background */
+       color: var(--ink);
+       white-space: pre-wrap;
+   }
+   
+   .items:hover {
+       border-left-color: var(--accent-red-soft);
+   }
+   
+   /* =========================================================================
+      Compose form — filling out an index card, not a web form
+      ========================================================================= */
+   
+   form.item {
+       max-width: 520px;
+       margin-top: 12px;
+   }
+   
+   form.item label {
+       display: block;
+       font-family: var(--font-mono);
+       font-size: 11px;
+       font-weight: 600;
+       letter-spacing: 0.14em;
+       text-transform: uppercase;
+       color: var(--ink-soft);
+       margin-bottom: 6px;
+   }
+   
+   form.item input[type="text"] {
+       width: 100%;
+       border: none;
+       border-bottom: 1px solid var(--ink-soft);
+       background: transparent;
+       padding: 8px 2px;
+       margin-bottom: 26px;
+       font-family: var(--font-body);
+       font-size: 18px;
+       color: var(--ink);
+       outline: none;
+       transition: border-color 0.2s ease;
+   }
+   
+   form.item input[type="text"]::placeholder {
+       color: rgba(84, 92, 114, 0.45);
+       font-style: italic;
+   }
+   
+   form.item input[type="text"]:focus {
+       border-bottom: 2px solid var(--accent-red);
+       padding-bottom: 7px;
+   }
+   
+   form.item button[type="submit"] {
+       font-family: var(--font-mono);
+       font-size: 12px;
+       font-weight: 600;
+       letter-spacing: 0.12em;
+       text-transform: uppercase;
+       color: var(--paper);
+       background: var(--ink);
+       border: none;
+       border-radius: var(--radius);
+       padding: 12px 24px;
+       cursor: pointer;
+       transition: background 0.2s ease, transform 0.15s ease;
+   }
+   
+   form.item button[type="submit"]:hover {
+       background: var(--accent-red);
+   }
+   
+   form.item button[type="submit"]:active {
+       transform: translateY(1px);
+   }
+   
+   form.item button[type="submit"]:focus-visible,
+   a:focus-visible,
+   .navbar-default .nav > li > a:focus-visible {
+       outline: 2px solid var(--accent-gold);
+       outline-offset: 3px;
+   }
+   
+   /* =========================================================================
+      Footer
+      ========================================================================= */
+   
+   .footer-padding {
+       margin-top: 64px;
+   }
+   
+   .footer {
+       max-width: var(--page-max);
+       margin: 0 auto;
+       padding: 20px 24px 40px;
+       border-top: 1px solid var(--paper-deep);
+       text-align: center;
+   }
+   
+   .footer p {
+       margin: 0;
+       font-family: var(--font-mono);
+       font-size: 11px;
+       letter-spacing: 0.08em;
+       text-transform: uppercase;
+       color: var(--ink-soft);
+   }
+   
+   /* =========================================================================
+      Motion & accessibility
+      ========================================================================= */
+   
+   @media (prefers-reduced-motion: reduce) {
+       * { transition: none !important; scroll-behavior: auto !important; }
+   }

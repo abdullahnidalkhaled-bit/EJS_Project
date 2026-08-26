@@ -1,0 +1,14 @@
+<%- include("partials/header"); -%>
+<h1>Home</h1>
+<p><%= homeStartingContent %></p>
+<div class="posts">
+    <% for (let post of listOfPosts){ %>
+        <% for (let key in post){ %>
+            <div class="items">
+                <h5><%= key %></h5>
+                <p><%= post[key] %></p>
+            </div>
+        <% } %>
+    <% } %>
+</div>
+<%- include("partials/footer"); -%> 

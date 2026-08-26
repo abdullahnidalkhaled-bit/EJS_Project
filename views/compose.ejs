@@ -1,0 +1,10 @@
+<%- include("partials/header"); -%>
+<h1>Compose</h1>
+<form class="item" action="/compose" method="post">
+    <label for="theTitle">Title</label><br>
+    <input type="text" name="title" id="theTitle" placeholder="New Title" autocomplete="off"><br>
+    <label for="thePost"></label>Post<br>
+    <input type="text" name="post" id="thePost" placeholder="New Post" autocomplete="off"><br>
+    <button type="submit">Publish</button>
+</form>
+<%- include("partials/footer"); -%>
