@@ -273,7 +273,8 @@
        transition: border-color 0.2s ease;
    }
    
-   form.item input[type="text"]::placeholder {
+   form.item input[type="text"]::placeholder,
+   form.item textarea::placeholder {
        color: rgba(84, 92, 114, 0.45);
        font-style: italic;
    }
@@ -281,6 +282,42 @@
    form.item input[type="text"]:focus {
        border-bottom: 2px solid var(--accent-red);
        padding-bottom: 7px;
+   }
+   
+   /* The post body is a textarea — a full ruled notebook page rather than a
+      single underline, echoing the .items entry cards above it. */
+   form.item textarea {
+       display: block;
+       width: 100%;
+       max-width: 100%;
+       height: auto;
+       min-height: 160px;
+       resize: vertical;
+       border: 1px solid var(--paper-deep);
+       border-left: var(--margin-rule) solid var(--accent-red);
+       border-radius: var(--radius);
+       background:
+           repeating-linear-gradient(
+               var(--paper) 0,
+               var(--paper) 31px,
+               var(--rule-line) 32px
+           );
+       background-color: var(--paper);
+       padding: 10px 16px 10px 20px;
+       margin-bottom: 26px;
+       font-family: var(--font-body);
+       font-size: 18px;
+       line-height: 32px; /* matches the ruled background, same as .items p */
+       color: var(--ink);
+       outline: none;
+       transition: border-color 0.2s ease;
+   }
+   
+   form.item textarea:focus {
+       border-left-color: var(--accent-red-soft);
+       border-top-color: var(--ink-soft);
+       border-right-color: var(--ink-soft);
+       border-bottom-color: var(--ink-soft);
    }
    
    form.item button[type="submit"] {
