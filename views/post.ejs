@@ -1,3 +1,14 @@
 <%- include("partials/header"); -%>
-<h1>Post</h1>
+<h1>Posts</h1>
+<hr>
+<div class="posts">
+    <div class="items">
+        <% if(PostIsExist === true) { %>
+            <h2><%= storedTitle %></h2>
+            <p><%= storedContent %></p>
+        <% } else { %>
+            <h2>Your posts do not contain the post name you are looking for.</h2>
+        <% } %>
+    </div>
+</div>
 <%- include("partials/footer"); -%>

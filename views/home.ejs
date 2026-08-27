@@ -2,13 +2,11 @@
 <h1>Home</h1>
 <p><%= homeStartingContent %></p>
 <div class="posts">
-    <% for (let post of listOfPosts){ %>
-        <% for (let key in post){ %>
-            <div class="items">
-                <h5><%= key %></h5>
-                <p><%= post[key] %></p>
-            </div>
-        <% } %>
-    <% } %>
+    <% listOfPosts.forEach((post) => { %>
+        <div class="items">
+            <h5><%= post.title %></h5>
+            <p><%= post.content.substring(0, 100) + " ..."%><a href='/posts/<%=post.title%>'>Read More</a></p>
+        </div>
+    <% }) %>
 </div>
 <%- include("partials/footer"); -%> 

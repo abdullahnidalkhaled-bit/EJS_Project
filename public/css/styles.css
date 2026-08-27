@@ -184,6 +184,8 @@
        color: var(--ink-soft);
        max-width: 56ch;
        margin: 0 0 48px;
+       overflow-wrap: break-word;
+       word-break: break-word;
    }
    
    /* =========================================================================
@@ -201,6 +203,7 @@
    
    .items {
        position: relative;
+       min-width: 0;
        background:
            repeating-linear-gradient(
                var(--paper) 0,
@@ -233,10 +236,62 @@
        line-height: 32px; /* lines up with the 32px ruled background */
        color: var(--ink);
        white-space: pre-wrap;
+       overflow-wrap: break-word;
+       word-break: break-word;
    }
    
    .items:hover {
        border-left-color: var(--accent-red-soft);
+   }
+   
+   /* =========================================================================
+      Single post page (post.ejs) — a divider, a featured entry, and a
+      graceful "not found" state.
+      ========================================================================= */
+   
+   /* Bootstrap's <hr> is a plain grey line by default — replace it with a
+      thin double rule that reads like a page break in a notebook. */
+   .container > hr {
+       border: none;
+       border-top: 1px solid var(--paper-deep);
+       border-bottom: 1px solid var(--paper-deep);
+       height: 3px;
+       margin: 0 0 40px;
+   }
+   
+   /* post.ejs now always renders either the matched post or a "not found"
+      message inside .items — no empty wrapper boxes to hide anymore, so the
+      old :not(:has(h5)) rule has been removed (it was hiding this box
+      entirely since it uses <h2>, not <h5>). */
+   .posts .items {
+       padding: 32px 34px 34px 38px;
+   }
+   
+   .posts .items h2 {
+       font-family: var(--font-display);
+       font-weight: 600;
+       font-size: 26px;
+       color: var(--ink);
+       margin: 0 0 14px;
+   }
+   
+   .posts .items p {
+       font-size: 19px;
+   }
+   
+   /* "No matching post" state — a quiet note rather than a jarring error. */
+   .posts h2 {
+       font-family: var(--font-display);
+       font-style: italic;
+       font-weight: 400;
+       font-size: 22px;
+       color: var(--ink-soft);
+       text-align: center;
+       max-width: 44ch;
+       margin: 12px auto 0;
+       padding: 28px 24px;
+       border: 1px dashed var(--paper-deep);
+       border-radius: var(--radius);
    }
    
    /* =========================================================================

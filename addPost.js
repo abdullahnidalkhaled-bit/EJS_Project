@@ -1,8 +1,10 @@
+const _ = require("lodash");
 exports.addPostToListOfPosts = (req, listOfPosts) => {
-    const keyItem = req.body.title;
-    const valueItem = req.body.post;
+    const title = req.body.title;
+    const content = req.body.post;
     const newObject = {
-            [keyItem]: valueItem
+            title: title,
+            content: content
         };
     listOfPosts.push(newObject);
 }
